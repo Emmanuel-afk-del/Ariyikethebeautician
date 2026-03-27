@@ -38,39 +38,111 @@
   transform: scale(1.05);
 }
 
+.menu-container {
+  position: relative;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
 .nav-links {
   list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: rgba(158, 113, 128, 0.95);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  min-width: 150px;
+  z-index: 1000;
   display: flex;
-  gap: 25px;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nav-links li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-links li:last-child {
+  border-bottom: none;
 }
 
 .nav-links li a {
+  display: block;
+  padding: 10px 15px;
   color: white;
   text-decoration: none;
   font-weight: 500;
   font-size: 1rem;
   transition: all 0.3s ease;
-  padding: 5px 10px;
-  border-radius: 5px;
-   font-family: 'Dancing Script', cursive;
+  font-family: 'Dancing Script', cursive;
 }
 
 .nav-links li a:hover {
   background-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
+  transform: translateX(5px);
 }
 
 /* responsive */
 @media (max-width: 768px) {
   .navbar {
-    flex-direction: column;
-    height: auto;
+    flex-direction: row;
+    height: 70px;
     padding: 15px 20px;
   }
 
+  .menu-container {
+    position: static;
+  }
+
+  .menu-btn {
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    min-width: 60px;
+    min-height: 44px; /* iOS touch target minimum */
+  }
+
   .nav-links {
+    position: static;
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-radius: 0;
+    min-width: auto;
+    width: 100%;
+    display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 0;
     margin-top: 10px;
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-links li a {
+    padding: 16px 20px; /* increased for better touch */
+    text-align: center;
+    font-size: 1.1rem;
+    min-height: 48px; /* iOS recommended touch target */
   }
 }
