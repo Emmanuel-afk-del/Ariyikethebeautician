@@ -36,3 +36,16 @@
     transform: rotate(360deg);
   }
 }
+
+body {
+  animation: fadeInPage 1s ease-in;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
